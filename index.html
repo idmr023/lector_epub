@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="lila">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2a1748">
+  <title>Tu regalo, amigo secreto</title>
+  <meta name="description" content="Un regalo de amigo secreto: abre el lazo y lee tu libro.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Nunito+Sans:opsz,wght@6..12,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ============ Pantalla del regalo ============ -->
+  <section class="gift-screen" id="giftScreen" aria-label="Tu regalo">
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+    <div class="gift-stage" id="giftStage">
+      <p class="gift-eyebrow">Amigo secreto · Navidad</p>
+      <h1 class="gift-title">Hay algo aquí para ti</h1>
+
+      <button class="gift" id="giftButton" type="button" aria-label="Abrir el regalo">
+        <svg viewBox="0 0 300 300" role="img" aria-hidden="true">
+          <ellipse class="g-shadow" cx="150" cy="276" rx="112" ry="12"/>
+          <g class="g-rays">
+            <path d="M150 150 L96 10 L124 6 Z"/>
+            <path d="M150 150 L176 4 L204 10 Z"/>
+            <path d="M150 150 L20 60 L36 38 Z"/>
+            <path d="M150 150 L264 38 L280 60 Z"/>
+            <path d="M150 150 L138 0 L162 0 Z"/>
+          </g>
+          <g class="g-body">
+            <rect x="50" y="140" width="200" height="130" rx="10"/>
+            <rect class="g-body-shade" x="50" y="140" width="200" height="22"/>
+            <rect class="g-ribbon" x="134" y="140" width="32" height="130"/>
+            <g class="g-stars">
+              <path d="M88 196 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+              <path d="M212 222 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+              <path d="M204 178 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z"/>
+              <path d="M98 240 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z"/>
+            </g>
+          </g>
+          <g class="g-lid">
+            <rect class="g-lid-box" x="38" y="108" width="224" height="42" rx="8"/>
+            <rect class="g-ribbon" x="132" y="108" width="36" height="42"/>
+            <path class="g-tail g-tail-l" d="M146 100 L112 142 L128 138 L134 152 L154 106 Z"/>
+            <path class="g-tail g-tail-r" d="M154 100 L188 142 L172 138 L166 152 L146 106 Z"/>
+            <path class="g-loop g-loop-l" d="M150 102 C118 52 52 58 70 96 C82 122 128 114 150 102 Z"/>
+            <path class="g-loop g-loop-r" d="M150 102 C182 52 248 58 230 96 C218 122 172 114 150 102 Z"/>
+            <path class="g-loop-in" d="M140 99 C120 76 88 76 92 92 C96 104 124 104 140 99 Z"/>
+            <path class="g-loop-in" d="M160 99 C180 76 212 76 208 92 C204 104 176 104 160 99 Z"/>
+            <rect class="g-knot" x="136" y="88" width="28" height="26" rx="9"/>
+          </g>
+        </svg>
+      </button>
+
+      <p class="gift-hint" id="giftHint">Toca el lazo para abrirlo</p>
+    </div>
+
+    <div class="gift-message" id="giftMessage" hidden>
+      <p class="gift-eyebrow">Con mucho cariño</p>
+      <h2>Este es mi regalo para ti, amigo secreto</h2>
+      <p class="gift-note">Un libro para que lo leas con calma, donde quieras y cuando quieras.</p>
+      <button class="btn btn-gold" id="startReading" type="button">Abrir mi libro</button>
+    </div>
+  </section>
+
+  <!-- ============ Lector ============ -->
+  <main class="app" id="app" hidden>
+
+    <!-- Subir un EPUB -->
+    <section class="upload" id="uploadView" hidden>
+      <div class="upload-card" id="dropZone">
+        <svg class="upload-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M10 14c8-4 16-4 22 1v38c-6-5-14-5-22-1z"/>
+          <path d="M54 14c-8-4-16-4-22 1v38c6-5 14-5 22-1z"/>
+        </svg>
+        <h2>Sube tu libro</h2>
+        <p>Elige un archivo EPUB de tu dispositivo o arrástralo hasta aquí. Se queda guardado en este navegador para que sigas leyendo después.</p>
+        <label class="btn btn-primary" for="fileInput">Elegir archivo EPUB</label>
+        <input id="fileInput" class="visually-hidden" type="file" accept=".epub,application/epub+zip">
+        <p class="upload-error" id="uploadError" role="alert" hidden></p>
+        <button class="btn-link" id="backToBook" type="button" hidden>Volver a mi libro</button>
+      </div>
+    </section>
+
+    <!-- Leer -->
+    <section class="reader" id="readerView" hidden>
+      <header class="bar">
+        <button class="icon-btn" id="tocButton" type="button" aria-label="Índice del libro" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </button>
+        <div class="bar-title">
+          <strong id="bookTitle">Libro</strong>
+          <span id="chapterTitle"></span>
+        </div>
+        <button class="icon-btn" id="settingsButton" type="button" aria-label="Ajustes de lectura" aria-expanded="false">
+          <span class="aa" aria-hidden="true">Aa</span>
+        </button>
+      </header>
+
+      <div class="stage">
+        <button class="nav-arrow nav-prev" id="prevButton" type="button" aria-label="Página anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="clip" id="clip">
+          <article class="flow" id="flow" lang="es"></article>
+        </div>
+        <button class="nav-arrow nav-next" id="nextButton" type="button" aria-label="Página siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <footer class="foot">
+        <div class="progress" role="progressbar" aria-label="Avance del libro" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="foot-row">
+          <span id="pageInfo">Página 1 de 1</span>
+          <span id="percentInfo">0 %</span>
+        </div>
+      </footer>
+
+      <!-- Índice -->
+      <div class="scrim" id="scrim" hidden></div>
+      <aside class="drawer" id="tocDrawer" aria-label="Índice" hidden>
+        <div class="drawer-head">
+          <h2>Índice</h2>
+          <button class="icon-btn" id="tocClose" type="button" aria-label="Cerrar índice">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <p class="drawer-author" id="bookAuthor"></p>
+        <ol class="toc" id="tocList"></ol>
+      </aside>
+
+      <!-- Ajustes -->
+      <div class="sheet" id="settingsSheet" aria-label="Ajustes de lectura" hidden>
+        <div class="sheet-row">
+          <span class="sheet-label">Tamaño de letra</span>
+          <div class="stepper">
+            <button type="button" id="fontSmaller" aria-label="Letra más pequeña">A−</button>
+            <output id="fontValue">100 %</output>
+            <button type="button" id="fontBigger" aria-label="Letra más grande">A+</button>
+          </div>
+        </div>
+        <div class="sheet-row">
+          <span class="sheet-label">Color de página</span>
+          <div class="swatches" role="group" aria-label="Color de página">
+            <button type="button" class="swatch sw-lila" data-theme-pick="lila" aria-label="Lila"></button>
+            <button type="button" class="swatch sw-crema" data-theme-pick="crema" aria-label="Crema"></button>
+            <button type="button" class="swatch sw-noche" data-theme-pick="noche" aria-label="Noche"></button>
+          </div>
+        </div>
+        <div class="sheet-row">
+          <span class="sheet-label">Tipo de letra</span>
+          <div class="segmented" role="group" aria-label="Tipo de letra">
+            <button type="button" data-font-pick="serif">Con serifa</button>
+            <button type="button" data-font-pick="sans">Sin serifa</button>
+          </div>
+        </div>
+        <button class="btn-link" id="otherBook" type="button">Abrir otro EPUB</button>
+      </div>
+    </section>
+
+    <div class="loading" id="loading" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Abriendo tu libro…</p>
+    </div>
+  </main>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="js/epub.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
